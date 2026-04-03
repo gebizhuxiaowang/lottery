@@ -1,0 +1,10 @@
+{
+  "activities": [],
+  "settings": {
+    "currentMode": "food",
+    "foodCategory": "all",
+    "lotteryAnimationType": "wheel",
+    "soundEnabled": true,
+    "animationSpeed": "normal"
+  }
+}

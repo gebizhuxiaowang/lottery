@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>今天吃什么 - 抽奖系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/food.css">
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">🍜 今天吃什么</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">今天吃什么</a>
+        <a href="lottery.html" class="nav-link">年会抽奖</a>
+        <a href="admin.html" class="nav-link">管理后台</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 分类筛选 -->
+    <div class="category-filter">
+      <button class="category-btn active" data-category="all">全部</button>
+      <button class="category-btn" data-category="breakfast">🌅 早餐</button>
+      <button class="category-btn" data-category="lunch">☀️ 午餐</button>
+      <button class="category-btn" data-category="dinner">🌙 晚餐</button>
+    </div>
+
+    <!-- 动画选择 -->
+    <div class="card text-center">
+      <h2 class="card-title">🎮 选择抽奖方式</h2>
+      <div class="flex flex-center mb-3">
+        <button class="btn btn-outline" data-animation="wheel">🎡 大转盘</button>
+        <button class="btn btn-outline" data-animation="grid">⬜ 九宫格</button>
+        <button class="btn btn-outline" data-animation="slot">🎰 老虎机</button>
+        <button class="btn btn-outline" data-animation="card">🃏 翻卡片</button>
+      </div>
+      
+      <!-- 大转盘 -->
+      <div id="wheel-container" class="wheel-container hidden">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"></div>
+        <div class="wheel-center">🍽️</div>
+      </div>
+
+      <!-- 九宫格 -->
+      <div id="grid-container" class="grid-lottery hidden">
+        <!-- 动态生成 -->
+      </div>
+
+      <!-- 老虎机 -->
+      <div id="slot-container" class="slot-machine hidden">
+        <div class="slot-reel" data-reel="0"><span>?</span></div>
+        <div class="slot-reel" data-reel="1"><span>?</span></div>
+        <div class="slot-reel" data-reel="2"><span>?</span></div>
+      </div>
+
+      <!-- 翻卡片 -->
+      <div id="card-container" class="card-lottery hidden">
+        <!-- 动态生成 -->
+      </div>
+
+      <div class="mt-3">
+        <button id="start-btn" class="btn btn-primary btn-lg">🎲 开始抽取</button>
+        <button id="stop-btn" class="btn btn-secondary btn-lg hidden">⏹️ 停止</button>
+      </div>
+    </div>
+
+    <!-- 当前菜品池 -->
+    <div class="card">
+      <h2 class="card-title">📋 当前菜品池 (<span id="food-count">0</span>道)</h2>
+      <div id="food-list" class="grid grid-4">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 历史记录 -->
+    <div class="card">
+      <h2 class="card-title">📜 最近记录</h2>
+      <ul id="history-list" class="history-list">
+        <li class="text-center" style="color: #999; padding: 2rem;">暂无记录</li>
+      </ul>
+      <button id="clear-history" class="btn btn-outline mt-2">🗑️ 清空记录</button>
+    </div>
+  </main>
+
+  <!-- 中奖结果模态框 -->
+  <div id="result-modal" class="modal">
+    <div class="modal-content result-modal">
+      <div class="result-icon">🎉</div>
+      <h2 class="result-title">今天吃这个！</h2>
+      <p id="result-text" class="result-text"></p>
+      <div class="flex flex-center">
+        <button class="btn btn-primary" onclick="closeResultModal()">😊 就它了</button>
+        <button class="btn btn-outline" onclick="restartLottery()">🔄 再抽一次</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/food.js"></script>
+</body>
+</html>

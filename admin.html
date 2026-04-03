@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 抽奖系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">⚙️ 管理后台</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">今天吃什么</a>
+        <a href="lottery.html" class="nav-link">年会抽奖</a>
+        <a href="admin.html" class="nav-link active">管理后台</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 模式选择 -->
+    <div class="card">
+      <h2 class="card-title">📊 管理模块</h2>
+      <div class="flex">
+        <button class="btn btn-primary" onclick="showModule('food')">🍜 菜品管理</button>
+        <button class="btn btn-secondary" onclick="showModule('prize')">🎁 奖项管理</button>
+        <button class="btn btn-outline" onclick="showModule('participant')">👥 参与人管理</button>
+        <button class="btn btn-outline" onclick="showModule('activity')">📋 活动管理</button>
+        <button class="btn btn-outline" onclick="showModule('data')">💾 数据管理</button>
+      </div>
+    </div>
+
+    <!-- 菜品管理 -->
+    <div id="food-module" class="module hidden">
+      <div class="card">
+        <h2 class="card-title">🍜 菜品管理</h2>
+        <div class="flex mb-3">
+          <select id="food-category" class="form-control form-select" style="max-width: 150px;">
+            <option value="breakfast">早餐</option>
+            <option value="lunch">午餐</option>
+            <option value="dinner">晚餐</option>
+          </select>
+          <input type="text" id="food-name" class="form-control" placeholder="输入菜品名称" style="max-width: 200px;">
+          <button class="btn btn-primary" onclick="adminApp.addFood()">➕ 添加</button>
+        </div>
+        <div id="food-list-admin" class="grid grid-4">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 奖项管理 -->
+    <div id="prize-module" class="module hidden">
+      <div class="card">
+        <h2 class="card-title">🎁 奖项管理</h2>
+        <div class="mb-3">
+          <select id="activity-select-admin" class="form-control form-select" style="max-width: 300px;">
+            <option value="">-- 选择活动 --</option>
+          </select>
+        </div>
+        <div class="flex mb-3">
+          <input type="text" id="prize-name" class="form-control" placeholder="奖项名称（如：一等奖）" style="max-width: 150px;">
+          <input type="text" id="prize-item" class="form-control" placeholder="奖品内容（如：iPhone）" style="max-width: 200px;">
+          <input type="number" id="prize-count" class="form-control" placeholder="人数" min="1" style="max-width: 80px;">
+          <button class="btn btn-primary" onclick="adminApp.addPrize()">➕ 添加奖项</button>
+        </div>
+        <div id="prize-list-admin" class="grid grid-3">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 参与人管理 -->
+    <div id="participant-module" class="module hidden">
+      <div class="card">
+        <h2 class="card-title">👥 参与人管理</h2>
+        <div class="mb-3">
+          <select id="activity-select-participant" class="form-control form-select" style="max-width: 300px;">
+            <option value="">-- 选择活动 --</option>
+          </select>
+        </div>
+        <div class="flex mb-3">
+          <button class="btn btn-primary" onclick="adminApp.showImportParticipantModal()">📥 导入参与人</button>
+          <button class="btn btn-secondary" onclick="adminApp.generateMockParticipants()">🤖 生成模拟数据</button>
+          <button class="btn btn-outline" onclick="adminApp.exportParticipants()">📤 导出名单</button>
+          <button class="btn btn-outline" onclick="adminApp.clearParticipants()">🗑️ 清空名单</button>
+        </div>
+        <p>当前参与人数量：<strong id="participant-count-admin">0</strong></p>
+        <div style="max-height: 400px; overflow-y: auto; margin-top: 1rem;">
+          <table class="table" style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #f0f0f0;">
+                <th style="padding: 0.75rem; text-align: left;">工号</th>
+                <th style="padding: 0.75rem; text-align: left;">姓名</th>
+                <th style="padding: 0.75rem; text-align: left;">部门</th>
+                <th style="padding: 0.75rem; text-align: left;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="participant-list-admin">
+              <!-- 动态生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 活动管理 -->
+    <div id="activity-module" class="module hidden">
+      <div class="card">
+        <h2 class="card-title">📋 活动管理</h2>
+        <div class="flex mb-3">
+          <input type="text" id="activity-name" class="form-control" placeholder="活动名称" style="max-width: 300px;">
+          <button class="btn btn-primary" onclick="adminApp.createActivity()">➕ 创建活动</button>
+        </div>
+        <div id="activity-list-admin" class="grid grid-3">
+          <!-- 动态生成 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据管理 -->
+    <div id="data-module" class="module hidden">
+      <div class="card">
+        <h2 class="card-title">💾 数据管理</h2>
+        <div class="grid grid-2">
+          <div>
+            <h3>导出数据</h3>
+            <p class="mb-2">将所有配置和中奖记录导出为 JSON 文件备份</p>
+            <button class="btn btn-primary" onclick="adminApp.exportAllData()">📤 导出全部数据</button>
+          </div>
+          <div>
+            <h3>导入数据</h3>
+            <p class="mb-2">从 JSON 文件恢复数据（会覆盖现有数据）</p>
+            <input type="file" id="import-file" accept=".json" class="form-control mb-2">
+            <button class="btn btn-secondary" onclick="adminApp.importAllData()">📥 导入数据</button>
+          </div>
+          <div>
+            <h3>清空数据</h3>
+            <p class="mb-2">清除所有本地存储的数据（不可恢复）</p>
+            <button class="btn btn-outline" style="border-color: #ff4444; color: #ff4444;" onclick="adminApp.clearAllData()">🗑️ 清空所有数据</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 导入参与人模态框 -->
+  <div id="import-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📥 导入参与人</h3>
+        <button class="modal-close" onclick="closeImportModal()">&times;</button>
+      </div>
+      <div class="mb-3">
+        <p style="color: #666; font-size: 0.875rem;">格式：每行一个，用逗号或制表符分隔<br>示例：EMP001,张三，技术部</p>
+      </div>
+      <textarea id="import-text" class="form-control" rows="10" placeholder="EMP001&#9;张三&#9;技术部&#10;EMP002&#9;李四&#9;产品部"></textarea>
+      <div class="flex mt-3">
+        <button class="btn btn-primary" onclick="adminApp.importParticipants()">✅ 确认导入</button>
+        <button class="btn btn-outline" onclick="closeImportModal()">❌ 取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

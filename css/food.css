@@ -1,0 +1,421 @@
+/* ========================================
+   今天吃什么 - 专用样式
+   ======================================== */
+
+/* 分类选择器 */
+.category-filter {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-btn {
+  padding: 0.5rem 1.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.category-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.category-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+/* 大转盘样式 */
+.wheel-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 2rem auto;
+  max-width: 100%;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid var(--primary-color);
+  position: relative;
+  overflow: hidden;
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.wheel-segment {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  transform-origin: 100% 100%;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.wheel-text {
+  position: absolute;
+  left: 60%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 50px;
+  z-index: 10;
+}
+
+.wheel-pointer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 40px solid var(--accent-color);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background: white;
+  border-radius: 50%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 九宫格样式 */
+.grid-lottery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 450px;
+  margin: 2rem auto;
+  padding: 20px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.grid-item {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  padding: 5px;
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.grid-item.active {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+}
+
+.grid-item.center {
+  background: linear-gradient(135deg, #ffe66d 0%, #ffcc00 100%);
+  color: #333;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.grid-item.center:hover {
+  transform: scale(1.1);
+}
+
+/* 老虎机样式 */
+.slot-machine {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 2rem auto;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.slot-reel {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-color);
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.slot-reel.spinning span {
+  animation: slotSpin 0.1s infinite linear;
+}
+
+@keyframes slotSpin {
+  0% { transform: translateY(-10px); opacity: 0.5; }
+  50% { transform: translateY(10px); opacity: 0.5; }
+  100% { transform: translateY(-10px); opacity: 0.5; }
+}
+
+/* 翻卡片样式 */
+.card-lottery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  max-width: 600px;
+  margin: 2rem auto;
+  perspective: 1000px;
+}
+
+.flip-card {
+  aspect-ratio: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  cursor: pointer;
+}
+
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 2rem;
+}
+
+.flip-card-back {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  color: white;
+  transform: rotateY(180deg);
+  font-size: 0.9rem;
+}
+
+/* 砸金蛋样式 */
+egg-lottery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin: 2rem auto;
+}
+
+.golden-egg {
+  width: 120px;
+  height: 160px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.golden-egg:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.golden-egg.cracked {
+  animation: eggCrack 0.5s ease-out;
+}
+
+@keyframes eggCrack {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+/* 盲盒样式 */
+.box-lottery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.mystery-box {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.mystery-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.mystery-box.opened {
+  animation: boxOpen 0.6s ease-out;
+}
+
+@keyframes boxOpen {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* 中奖结果展示 */
+.result-modal {
+  text-align: center;
+  padding: 2rem;
+}
+
+.result-icon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.result-title {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.result-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+}
+
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 历史记录 */
+.history-list {
+  list-style: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.history-item {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-time {
+  font-size: 0.875rem;
+  color: #999;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .wheel-container {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .wheel-text {
+    font-size: 12px;
+  }
+  
+  .slot-machine {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .slot-reel {
+    width: 100px;
+    height: 100px;
+    font-size: 1.2rem;
+  }
+  
+  .grid-lottery {
+    padding: 10px;
+  }
+  
+  .grid-item {
+    font-size: 0.9rem;
+  }
+}

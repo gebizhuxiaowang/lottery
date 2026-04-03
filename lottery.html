@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年会抽奖 - 抽奖系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lottery.css">
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">🎉 年会抽奖</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">今天吃什么</a>
+        <a href="lottery.html" class="nav-link active">年会抽奖</a>
+        <a href="admin.html" class="nav-link">管理后台</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主要内容 -->
+  <main class="container">
+    <!-- 活动选择 -->
+    <div class="card">
+      <h2 class="card-title">📋 选择抽奖活动</h2>
+      <div class="flex mb-3">
+        <select id="activity-select" class="form-control form-select" style="max-width: 300px;">
+          <option value="">-- 选择或创建新活动 --</option>
+        </select>
+        <button class="btn btn-primary" onclick="lotteryApp.createNewActivity()">➕ 新建活动</button>
+        <button class="btn btn-outline" onclick="lotteryApp.saveCurrentActivity()">💾 保存当前配置</button>
+      </div>
+    </div>
+
+    <!-- 奖项展示 -->
+    <div class="card">
+      <h2 class="card-title">🎁 奖项设置</h2>
+      <div id="prize-display" class="prize-display">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 抽奖设置 -->
+    <div class="card lottery-settings">
+      <h2 class="card-title">⚙️ 抽奖配置</h2>
+      <div class="setting-row">
+        <label class="form-label">当前抽取：</label>
+        <select id="current-prize" class="form-control form-select" style="max-width: 200px;">
+          <!-- 动态生成 -->
+        </select>
+      </div>
+      <div class="setting-row">
+        <label class="form-label">抽取人数：</label>
+        <input type="number" id="draw-count" class="form-control" value="1" min="1" max="100" style="max-width: 100px;">
+      </div>
+      <div class="setting-row">
+        <label class="form-label">抽奖方式：</label>
+        <select id="animation-type" class="form-control form-select" style="max-width: 200px;">
+          <option value="wheel">🎡 大转盘</option>
+          <option value="slot">🎰 老虎机</option>
+          <option value="card">🃏 翻卡片</option>
+          <option value="egg">🥚 砸金蛋</option>
+          <option value="box">📦 盲盒抽取</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 参与人信息 -->
+    <div class="card">
+      <h2 class="card-title">👥 参与人池 (<span id="participant-count">0</span>人)</h2>
+      <div class="flex mb-3">
+        <button class="btn btn-outline" onclick="lotteryApp.showParticipants()">👀 查看名单</button>
+        <button class="btn btn-outline" onclick="lotteryApp.generateMockData()">🤖 生成模拟数据</button>
+      </div>
+      <div id="avatar-wall" class="avatar-wall hidden">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="card text-center">
+      <div class="lottery-controls">
+        <button id="start-draw-btn" class="btn btn-primary btn-lg">🎲 开始抽奖</button>
+        <button id="stop-draw-btn" class="btn btn-secondary btn-lg hidden">⏹️ 停止</button>
+        <button class="btn btn-outline" onclick="location.href='admin.html'">⚙️ 管理奖项和参与人</button>
+      </div>
+    </div>
+
+    <!-- 中奖者展示 -->
+    <div id="winners-section" class="card hidden">
+      <h2 class="card-title">🏆 幸运中奖者</h2>
+      <div id="winners-showcase" class="winners-showcase">
+        <!-- 动态生成 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- 抽奖动画模态框 -->
+  <div id="draw-modal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <div id="draw-animation-container">
+        <!-- 动态生成动画 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 中奖结果模态框 -->
+  <div id="result-modal" class="modal">
+    <div class="modal-content result-modal">
+      <div class="result-icon">🎉</div>
+      <h2 class="result-title">恭喜中奖！</h2>
+      <p id="result-prize" class="result-text"></p>
+      <div id="result-winners" class="winners-showcase"></div>
+      <div class="flex flex-center mt-3">
+        <button class="btn btn-primary" onclick="closeLotteryResultModal()">✅ 确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/lottery.js"></script>
+</body>
+</html>
